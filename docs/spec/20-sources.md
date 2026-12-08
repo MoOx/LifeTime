@@ -71,7 +71,8 @@ system prompt appears only after the user taps it.
 - **Policy:** the health purpose must be visible in the UI and in store copy (Guideline 2.5.1,
   DPLA 3.3.3(H)). Position it as `The balance of your sleep and exercise in your week`. No
   health data in iCloud; the backup excludes observations.
-- **Library:** `@kingstinct/react-native-healthkit`.
+- **Library:** the app's own Expo module, `modules/lifetime-health` (spike 5 and slice 12),
+  as for the calendar: four functions and change notifications are all it needs.
 - **Fake it:** the simulator keeps samples an app saves: a debug-only seed writes a week of
   sleep and workouts. Spike 4 proves it. The permission sheet is tapped by Maestro.
 

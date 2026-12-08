@@ -1,0 +1,117 @@
+# Slice 12: the HealthKit source and the Sources screen. Needs an E2E build (EXPO_PUBLIC_E2E=1):
+# the calendar's `week` and a fortnight in Health are seeded over each other, so the watch's
+# workouts meet the calendar's `CrossFit` and its nights meet `Sleep` (src/data/e2e.ts).
+# Health's sheet is iOS's own and is tapped through, as in spike 5 (docs/spikes/05-healthkit.md).
+appId: io.moox.LifeTime
+---
+- launchApp:
+    clearState: true
+    permissions:
+      calendar: unset
+- extendedWaitUntil:
+    visible: "Continue"
+    timeout: 30000
+- tapOn: "Continue"
+- tapOn:
+    id: "use-my-calendar"
+- extendedWaitUntil:
+    visible:
+      id: "access-continue"
+    timeout: 10000
+- tapOn:
+    id: "access-continue"
+- waitForAnimationToEnd
+- tapOn: "Allow Full Access"
+
+# Sources, before Health is asked: Calendar On, Health Off.
+- tapOn: "Settings"
+- tapOn:
+    id: "row-sources"
+- extendedWaitUntil:
+    visible:
+      id: "source-health"
+    timeout: 10000
+- assertVisible: "Off"
+- takeScreenshot: s01-sources-off
+
+# The explanation, then iOS's sheet: every topic, the past 30 days.
+- tapOn:
+    id: "source-health"
+- extendedWaitUntil:
+    visible:
+      id: "health-access"
+    timeout: 10000
+- takeScreenshot: s02-health-explanation
+- tapOn:
+    id: "health-continue"
+- extendedWaitUntil:
+    visible: "Health Access"
+    timeout: 10000
+- tapOn: "Select All .* Topics"
+- scrollUntilVisible:
+    element:
+      text: "Continue"
+    direction: DOWN
+- tapOn:
+    text: "Continue"
+- extendedWaitUntil:
+    visible: "Past 30 Days and Future Data"
+    timeout: 10000
+- tapOn: "Past 30 Days and Future Data"
+- tapOn: "Allow"
+# Asked, and nothing in Health yet. Samples written by earlier runs outlive the app's
+# uninstall, so they are deleted first; that needs the access just granted.
+- openLink: "lifetime://e2e?health=none"
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "summary"
+    timeout: 30000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "No data found"
+    timeout: 10000
+- takeScreenshot: s03-sources-no-data
+
+# The fortnight, in the calendar and in Health.
+- openLink: "lifetime://e2e?scenario=week&health=week"
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "summary"
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: s04-summary-chart
+- scrollUntilVisible:
+    element: "Top Activities"
+    direction: DOWN
+    centerElement: true
+# The watch's workout took the calendar's CrossFit in (the same session, counted once), and
+# its nights took Sleep in; mindfulness is new.
+- extendedWaitUntil:
+    visible:
+      id: "activity-Traditional Strength Training"
+    timeout: 30000
+- assertNotVisible:
+    id: "activity-CrossFit"
+- takeScreenshot: s05-top-activities
+- scrollUntilVisible:
+    element:
+      id: "activity-Mindfulness"
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: s06-top-activities-end
+
+# Sources again: Health On.
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible:
+      id: "source-health"
+    timeout: 10000
+- assertVisible: "On"
+- assertNotVisible: "No data found"
+- takeScreenshot: s07-sources-on

@@ -28,8 +28,9 @@ depends on it:
 - `modules/lifetime-health/app.plugin.js`: the HealthKit entitlement,
   `NSHealthShareUsageDescription` and (for seeding) `NSHealthUpdateUsageDescription`,
   **in E2E builds only** for now, so the next TestFlight build is not broken by an entitlement
-  the App ID and its profile lack (see "For slice 12").
-- `app/spike-health.tsx`: a throwaway screen, `lifetime://spike-health`, E2E builds only. It
+  the App ID and its profile lack (see "For slice 12"). Slice 12 made the entitlement and the
+  read description unconditional.
+- `app/spike-health.tsx` (removed by slice 12, in history at `61f33f2`, with its flows): a throwaway screen, `lifetime://spike-health`, E2E builds only. It
   seeds a week as an Apple Watch would record it (each night 23:00 to 07:00 in bed, with
   stages that overlap the in-bed sample but not each other; strength training Monday,
   Wednesday and Friday; a run on Saturday; ten minutes of meditation each morning) plus one

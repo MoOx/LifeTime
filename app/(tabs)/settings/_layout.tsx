@@ -12,6 +12,7 @@ export default function Layout() {
         headerBackButtonDisplayMode: 'minimal',
       }}>
       <Stack.Screen name="index" options={{ title: 'Settings', headerLargeTitle: true }} />
+      <Stack.Screen name="sources" options={{ title: 'Sources', headerLargeTitle: true }} />
       <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
       <Stack.Screen name="reset" options={{ title: 'Reset' }} />
     </Stack>

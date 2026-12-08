@@ -16,7 +16,7 @@ const THEMES: { theme: ThemePreference; label: string; icon: SFSymbol; color: st
 /**
  * Settings: SCREENS.md §6, `SettingsView.res` on `main`, captures 30 and 32. A settings-like
  * screen, so a grouped list (D27, D28), with v1's coloured symbols: Notifications; Theme
- * (Light in blue, Dark in indigo, Auto in purple, a check on the chosen one); More (Help,
+ * (Light in blue, Dark in indigo, Auto in purple, a check on the chosen one); More (Sources, Help,
  * Welcome Screen, Calendar App, App System Settings); then Reset on its own, the string the
  * running v1 shows (spec/30-screens.md).
  */
@@ -50,6 +50,8 @@ export default function Settings() {
       </Section>
 
       <Section title="More">
+        {/* alpha2: first row of More (spec/30-screens.md, "Settings (alpha2)"). */}
+        <Row title="Sources" icon="tray.2" href="/settings/sources" testID="row-sources" />
         <Row title="Help" icon="info.circle.fill" href="/help" testID="row-help" />
         {/* v1 re-opens the onboarding on demand (`SettingsView.res:96-102`). */}
         <Row

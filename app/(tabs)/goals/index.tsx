@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import type { SFSymbol } from 'sf-symbols-typescript'
 
 import { goalEvents } from '@/domain/events'
+import { resolveOverlaps } from '@/domain/observations'
 import { computeProgress, goalMinutes, goalRanges, type RingMode } from '@/domain/goals'
 import { useLocaleTag, useWeekStartsOn } from '@/data/locale'
 import { useNow } from '@/data/now'
@@ -57,9 +58,9 @@ export default function Goals() {
   const report = useReport(settings, weekStartsOn, now)
 
   const cards = useMemo(() => {
-    const events = goalEvents(
-      report.rawByWeek[report.rawByWeek.length - 1] ?? [],
-      report.filter,
+    // As the reports: what counts for goals, then each minute of a category once (D23).
+    const events = resolveOverlaps(
+      goalEvents(report.rawByWeek[report.rawByWeek.length - 1] ?? [], report.filter, report.rules),
       report.rules,
     )
     return settings.goals.map((goal) => {

@@ -35,6 +35,7 @@ export default function RootLayout() {
           <Stack.Screen name="filters" options={{ presentation: 'modal', title: 'Filters' }} />
           {/* v1's permission card: a sheet sized to its content (INTENT.md D28). */}
           <Stack.Screen name="calendar-access" options={cardSheetOptions(accessibilitySize)} />
+          <Stack.Screen name="health-access" options={cardSheetOptions(accessibilitySize)} />
           {/* v1's reminders card, after the first goal: the same kind of sheet (D28). */}
           <Stack.Screen name="reminders-access" options={cardSheetOptions(accessibilitySize)} />
           {/* E2E builds only: seeds the simulator's calendar, then shows the Summary. */}

@@ -239,15 +239,17 @@ const countOnce = (observations: readonly Observation[]): Observation[] => {
 }
 
 /**
- * D23 over a set of observations. The result reads like the input (observations, ordered by
- * start) and feeds `aggregate.ts` and `goals.ts` as events.
+ * D23 over a set of observations, or plain events taken as calendar observations. The result
+ * reads like the input (ordered by start) and feeds `aggregate.ts` and `goals.ts` as events.
  */
 export const resolveOverlaps = (
-  observations: readonly Observation[],
+  observations: readonly (Observation | TimeEvent)[],
   rules: RuleSet,
 ): Observation[] => {
   const byCategory = new Map<CategoryId, Observation[]>()
-  for (const o of observations) {
+  for (const item of observations) {
+    // A plain event (the demo, the calendar) is a calendar observation.
+    const o = 'rank' in item ? item : fromCalendarEvent(item)
     if (o.end <= o.start) continue
     const category = categoryOf(o, rules)
     byCategory.set(category, [...(byCategory.get(category) ?? []), o])

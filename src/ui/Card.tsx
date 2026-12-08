@@ -167,6 +167,34 @@ function CardButtons({ primary, secondary }: { primary: CardAction; secondary?: 
 }
 
 /**
+ * The Health permission card's glyph: a heart on the light rounded square the Health app's
+ * icon uses, beside `CalendarGlyph`'s calendar page. Decoration, hidden from VoiceOver.
+ */
+export function HealthGlyph({ size = 64 }: { size?: number }) {
+  return (
+    <Image
+      systemName="heart.fill"
+      color="#FF2D55"
+      size={size * 0.5}
+      modifiers={[
+        frame({ width: size, height: size }),
+        background(
+          colors.surface,
+          shapes.roundedRectangle({ cornerRadius: size * 0.22, roundedCornerStyle: 'continuous' }),
+        ),
+        strokeBorder({
+          content: colors.separator,
+          style: { lineWidth: 0.5 },
+          shape: 'roundedRectangle',
+          cornerRadius: size * 0.22,
+        }),
+        accessibilityHidden(true),
+      ]}
+    />
+  )
+}
+
+/**
  * v1's calendar glyph (`IconCalendar`): today's weekday in red over the date, as the Calendar
  * app's icon. SwiftUI's version of the one Welcome draws in React Native.
  */

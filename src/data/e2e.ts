@@ -11,7 +11,10 @@
  */
 
 import LifeTimeCalendar from '../../modules/lifetime-calendar'
+import LifeTimeHealth from '../../modules/lifetime-health'
 
+import type { Activity } from '@/domain/activities'
+import { SLEEP_VALUE } from '@/domain/observations'
 import { addDays, startOfDay } from '@/domain/time'
 
 export const E2E_ENABLED = process.env.EXPO_PUBLIC_E2E === '1'
@@ -99,3 +102,68 @@ export const seed = async (
   if (scenario === 'all-day') await seedAllDay(calendarId, now)
   return calendarId
 }
+
+// ---------------------------------------------------------------------------
+// Health (slice 12), from spike 5's week (docs/spikes/05-healthkit.md)
+// ---------------------------------------------------------------------------
+
+/**
+ * Removes every sample an E2E run wrote to Health. Uninstalling the app leaves them in Health,
+ * so a flow that needs an empty Health clears it once access is granted (deleting needs it).
+ */
+export const clearHealth = async () => {
+  const { e2eDeleteSeeded } = LifeTimeHealth
+  if (!e2eDeleteSeeded) {
+    throw new Error('Not an E2E build: the Health write functions are not compiled in')
+  }
+  await e2eDeleteSeeded()
+}
+
+/**
+ * A fortnight in Health as an Apple Watch records it, laid over the `week` calendar: each
+ * night 23:00 to 07:00 in bed, with stages (30 minutes awake); a strength workout at 18:00,
+ * when the calendar has `CrossFit`, so the same session is seen twice; ten minutes of
+ * mindfulness at 07:00. Samples ending after `now` are left out, as Health would not have
+ * them. Writes through the module's E2E-only functions; the flow answers Health's sheet first.
+ */
+export const seedHealth = async (now = Date.now()) => {
+  const { e2eSaveSleep, e2eSaveWorkout, e2eSaveMindful } = LifeTimeHealth
+  if (!e2eSaveSleep || !e2eSaveWorkout || !e2eSaveMindful) {
+    throw new Error('Not an E2E build: the Health write functions are not compiled in')
+  }
+  await clearHealth()
+  const stages: [number, number][] = [
+    [SLEEP_VALUE.awake, 15],
+    [SLEEP_VALUE.core, 90],
+    [SLEEP_VALUE.deep, 60],
+    [SLEEP_VALUE.core, 90],
+    [SLEEP_VALUE.rem, 45],
+    [SLEEP_VALUE.core, 120],
+    [SLEEP_VALUE.rem, 45],
+    [SLEEP_VALUE.awake, 15],
+  ]
+  for (let back = 13; back >= 0; back--) {
+    const day = startOfDay(addDays(now, -back))
+    const night = at(day, 23) - 24 * 60 * minuteMs
+    if (night + 8 * 60 * minuteMs <= now) {
+      await e2eSaveSleep(night, night + 8 * 60 * minuteMs, SLEEP_VALUE.inBed)
+      let t = night
+      for (const [value, minutes] of stages) {
+        await e2eSaveSleep(t, t + minutes * minuteMs, value)
+        t += minutes * minuteMs
+      }
+    }
+    if (at(day, 7, 10) <= now) await e2eSaveMindful(at(day, 7), at(day, 7, 10))
+    // 50: traditional strength training (HKWorkoutActivityType).
+    if (at(day, 19) <= now) await e2eSaveWorkout(50, at(day, 18), at(day, 19))
+  }
+}
+
+/**
+ * The rules someone would have made for the `week` titles, so that the calendar's `Sleep`
+ * and `CrossFit` meet Health's sleep and workouts in the same categories.
+ */
+export const WEEK_RULES: Activity[] = [
+  { id: 'e2e-sleep', title: 'Sleep', match: 'exact', categoryId: 'rest', createdAt: 0 },
+  { id: 'e2e-crossfit', title: 'CrossFit', match: 'exact', categoryId: 'exercise', createdAt: 0 },
+]
