@@ -15,10 +15,13 @@ module.exports = function withLifeTimeHealth(config) {
   return withInfoPlist(config, (c) => {
     c.modResults.NSHealthShareUsageDescription = READ
     // Only E2E builds write (a seeded week, for Maestro); a shipped build asks to read only.
-    if (process.env.EXPO_PUBLIC_E2E === '1') {
-      c.modResults.NSHealthUpdateUsageDescription =
-        'Test builds only: LifeTime writes a sample week to Health so its flows can be checked.'
-    }
+    // App Store Connect still requires the update string from any HealthKit app that calls
+    // requestAuthorization(toShare:read:), even with nothing to share: build 2.0.0 of 17c3646
+    // was refused at upload, ITMS-90683. So shipped builds say they write nothing.
+    c.modResults.NSHealthUpdateUsageDescription =
+      process.env.EXPO_PUBLIC_E2E === '1'
+        ? 'Test builds only: LifeTime writes a sample week to Health so its flows can be checked.'
+        : 'LifeTime never writes to Health. It only reads your sleep, workouts and mindful minutes.'
     return c
   })
 }

@@ -9,8 +9,10 @@ alpha2, slice 12.
 
 - `modules/lifetime-health/app.plugin.js`: the HealthKit entitlement and
   `NSHealthShareUsageDescription` are in every build now, not only E2E builds (MoOx enabled
-  the HealthKit capability on the App ID, 2026-12-08). `NSHealthUpdateUsageDescription` stays
-  E2E-only: only test builds write to Health, to seed it.
+  the HealthKit capability on the App ID, 2026-12-08). Only test builds write to Health,
+  to seed it, but `NSHealthUpdateUsageDescription` is in every build too: App Store Connect
+  refused the first alpha2 upload without it (ITMS-90683), though a shipped build asks to
+  share nothing. There it says LifeTime never writes to Health.
 - `src/data/health.ts`: the access state (`unavailable`, `notAsked`, `asked`; HealthKit never
   says whether a read was refused, spike 5), the request, the read, change notifications and
   a link to the Health app.
