@@ -201,8 +201,13 @@ evidence, the verdict. A failed spike is a result. Update the spec if a verdict 
   Slice 12 done 2026-12-08 (the HealthKit source and the Sources screen), evidence in
   [slices/12/](./slices/12/README.md): `.maestro/health.yaml` passes in light and dark (the
   calendar's CrossFit and the watch's workout counted once), the alpha1 flows run again.
-  Blocked on MoOx before alpha2 goes to TestFlight: regenerate the App Store profile with
-  HealthKit (`bundle exec fastlane ios certificates force:true`, his passphrases).
+  MoOx then enabled HealthKit on the `io.moox.LifeTime` App ID and regenerated the App Store
+  profile (`bundle exec fastlane ios certificates force:true`, Ruby 3.3.3 pinned in
+  `.ruby-version`): "match AppStore io.moox.LifeTime 1796760798" carries
+  `com.apple.developer.healthkit`, pushed to MoOx/certificates as `0a1a9c8` (2026-12-08).
+- [ ] **Milestone v2-alpha2 on TestFlight.** Build started from the commit that adds this line
+  (`[testflight]`). Then MoOx uses it for a few weeks, with a real week of sleep and sport on
+  his iPhone (slice 12's last piece of evidence).
 - [x] **Milestone v2-alpha1 on TestFlight: build 11 available 2026-11-15** (MoOx confirmed it in TestFlight, no ITMS mail). Build 2.0.0 (10) of
   `0aded80`, run 43625292452 attempt 3: "Successfully uploaded the new binary to App Store
   Connect" (fastlane, 07:13 UTC). Earlier attempts, kept for the record:
