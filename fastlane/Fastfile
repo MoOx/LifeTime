@@ -196,7 +196,11 @@ platform :ios do
   end
 
   desc "Create or renew the certificates and profiles (local only)"
-  lane :certificates do
+  # `fastlane ios certificates force:true` regenerates the App Store profile. match does not
+  # notice a capability added to the App ID afterwards, and the stored profile then lacks
+  # its entitlement: HealthKit was added on 2026-12-08 for v2-alpha2
+  # (docs/spikes/05-healthkit.md), and the TestFlight build signs with this profile.
+  lane :certificates do |options|
     UI.user_error!("run this from your machine, not from CI") if is_ci
 
     decrypt_secrets!
@@ -209,6 +213,7 @@ platform :ios do
       # match would otherwise rewrite the storage repository's README.md
       skip_docs: true,
       readonly: false,
+      force: options[:force] == true || options[:force].to_s == "true",
       api_key: asc_api_key
     )
   end

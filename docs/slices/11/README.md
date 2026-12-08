@@ -57,8 +57,6 @@ no capture; the evidence is the tests.
   directly. Slice 12 reads HealthKit, turns everything into observations, and resolves
   overlaps before aggregating; calendar-only totals will then drop where same-category
   events overlap, as above.
-- **`Total Logged Time` when different things run in parallel** (spec/10-model.md leaves it
-  to alpha2): the sum of categories can now exceed the hours that passed. To decide with the
-  Sources screen, on real data.
+- **`Total Logged Time`**: decided since, D29: the sum of the categories.
 - **The merge threshold** (half of the shorter) is a judgement; MoOx's real week in slice 12
   will tell whether it merges too much or too little.

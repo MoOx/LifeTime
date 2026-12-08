@@ -86,8 +86,9 @@ are not exported through the clipboard: health data does not travel that way.
 `Uncategorized` never merges. The same thing becomes one observation over the union of both,
 under the label ranked higher (below); the others' writers are kept as `alsoSeenBy`. Within
 one category, a light overlap is still counted once: the overlapping minutes go to the
-higher rank, then the longer. How `Total Logged Time` reads when different things run in
-parallel is decided in slice 12.
+higher rank, then the longer. `Total Logged Time` is the sum of the categories, so different
+things in parallel each add their minutes and the total can exceed the hours that passed
+(D29).
 
 **Precedence when the same thing is seen twice:** user correction, then measured sessions
 (workouts, sleep), then calendar events.
