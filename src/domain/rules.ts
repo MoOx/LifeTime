@@ -31,6 +31,7 @@
 import { Activity, matches, normalizeTitle, suggestCategoryId } from './activities'
 import { CategoryId, UNKNOWN_CATEGORY_ID } from './categories'
 import { TimeEvent } from './events'
+import { MEASURED_CATEGORIES } from './measured'
 
 /** Which calendars map wholesale to a category. Keyed by calendar id. */
 export type CalendarRules = Readonly<Record<string, CategoryId>>
@@ -40,6 +41,11 @@ export type ResolutionSource =
   | 'activity'
   /** The event's calendar is mapped to a category. */
   | 'calendar'
+  /**
+   * A source that already knows what happened: sleep, a workout, a mindful session
+   * (spec/10-model.md, "Rules for known kinds"). Below the user's own rules.
+   */
+  | 'measured'
   /** The built-in keyword table. */
   | 'keyword'
   /** An on-device model. Not implemented yet; the vocabulary is reserved. */
@@ -114,6 +120,9 @@ export const resolve = (
   if (fromCalendar !== undefined && fromCalendar !== UNKNOWN_CATEGORY_ID) {
     return { categoryId: fromCalendar, source: 'calendar' }
   }
+
+  const measured = MEASURED_CATEGORIES[event.calendarId]
+  if (measured !== undefined) return { categoryId: measured, source: 'measured' }
 
   if (includeKeywords) {
     const guess = suggestCategoryId(event.title)

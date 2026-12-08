@@ -1,0 +1,17 @@
+PASS known kinds > files sleep under Rest, a workout under Exercise, a mindful session under Self-care
+PASS known kinds > lets a user rule win over a kind's meaning
+PASS known kinds > names workouts as the Health app does, and anything unlisted "Workout"
+PASS sleep > counts time asleep by stage, awake excluded, as one block
+PASS sleep > falls back to time in bed when a writer has no stage
+PASS sleep > keeps one writer per night, the one with the most stage detail, not the most time
+PASS sleep > treats separate nights separately
+PASS the same thing seen twice counts once (D23) > merges a gym event and the workout the watch recorded, under the workout
+PASS the same thing seen twice counts once (D23) > counts one workout written by two apps once
+PASS the same thing seen twice counts once (D23) > keeps a planned session with no matching workout
+PASS different things at the same time count in both (D23) > counts reading on the train in Entertainment and in its own category
+PASS different things at the same time count in both (D23) > counts a mindful session during a meeting in both
+PASS within one category, time is counted once > gives overlapping minutes to one of two meetings, and keeps the rest of the other
+PASS within one category, time is counted once > never merges uncategorised events: nothing says they are the same thing
+PASS within one category, time is counted once > counts a calendar "Sleep" once with the watch night, which it extends
+PASS a week from the spike > reads as Health showed it, with the gym sessions counted once
+16 passed, 0 failed, 16 total

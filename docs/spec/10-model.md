@@ -67,7 +67,8 @@ Settings, rules, goals and reminders: one JSON document, as today (`parseSetting
 
 ## v2-alpha2: observations and overlaps
 
-To be detailed when alpha2 starts, with what alpha1 has taught. What is settled:
+Detailed with spike 5 (docs/spikes/05-healthkit.md) and built in slice 11
+(`src/domain/observations.ts`, `measured.ts`; docs/slices/11/README.md). What is settled:
 
 **Two layers.** Sources store immutable **observations** (source, kind, start, end, label,
 source detail) in SQLite. Reports read a derived result; user corrections become rules and
@@ -81,9 +82,12 @@ are not exported through the clipboard: health data does not travel that way.
 | Same thing, seen twice | Gym in the calendar and the same session recorded by the watch | Counted **once** |
 | Different things at the same time | A train commute (Transport) while reading (Entertainment) | Counted **in both**, because someone may want to know each |
 
-**Same thing** means the same category, and heavily overlapping; `Uncategorized` never merges.
-Which label survives, and how `Total Logged Time` reads when things run in parallel, are
-decided in alpha2.
+**Same thing** means the same category, and heavily overlapping (at least half of the shorter);
+`Uncategorized` never merges. The same thing becomes one observation over the union of both,
+under the label ranked higher (below); the others' writers are kept as `alsoSeenBy`. Within
+one category, a light overlap is still counted once: the overlapping minutes go to the
+higher rank, then the longer. How `Total Logged Time` reads when different things run in
+parallel is decided in slice 12.
 
 **Precedence when the same thing is seen twice:** user correction, then measured sessions
 (workouts, sleep), then calendar events.
